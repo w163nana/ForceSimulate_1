@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 4.1.0)
+project(ForceSimulate)
+
+# 编译源文件
+set(SOURCES     ${CMAKE_CURRENT_SOURCE_DIR}/main.cpp)
+# 链接库文件
+set(LIBRARIES   ${CMAKE_CURRENT_SOURCE_DIR}/lib/libSDL3.dll.a)
+
+# 设置构建目录、输出目录、C++标准
+set(CMAKE_BINARY_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/bin)
+set(CMAKE_CXX_STANDARD 17)
+
+# 编译和链接
+add_executable(run ${SOURCES})
+target_link_libraries(run ${LIBRARIES})
