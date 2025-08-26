@@ -2,14 +2,27 @@ cmake_minimum_required(VERSION 4.1.0)
 project(ForceSimulate)
 
 # 编译源文件
-set(SOURCES     ${CMAKE_CURRENT_SOURCE_DIR}/main.cpp)
+set(SOURCES     ${CMAKE_CURRENT_SOURCE_DIR}/main.cpp
+                ${CMAKE_CURRENT_SOURCE_DIR}/res/app_icon.rc
+                ${CMAKE_CURRENT_SOURCE_DIR}/src/Camera.cpp
+                ${CMAKE_CURRENT_SOURCE_DIR}/src/CanvasFigure.cpp
+                ${CMAKE_CURRENT_SOURCE_DIR}/src/CanvasLayer.cpp
+                ${CMAKE_CURRENT_SOURCE_DIR}/src/Section.cpp
+                ${CMAKE_CURRENT_SOURCE_DIR}/src/Vector2.cpp
+    )
 # 链接库文件
 set(LIBRARIES   ${CMAKE_CURRENT_SOURCE_DIR}/lib/libSDL3.dll.a)
 
 # 设置构建目录、输出目录、C++标准
+# 因为所引入库的头文件中使用“#include <>”包含头文件
+# 所以需要指定头文件搜索地址
 set(CMAKE_BINARY_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/bin)
 set(CMAKE_CXX_STANDARD 17)
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
+
+# 可选GDB调试
+set(CMAKE_BUILD_TYPE Debug)
 
 # 编译和链接
 add_executable(run ${SOURCES})
